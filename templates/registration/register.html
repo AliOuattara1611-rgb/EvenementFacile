@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Créer un espace loueur — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Espace professionnel</span><h1>Créer un espace loueur</h1><p class="muted">{% if email_verification_required %}Après l’inscription, tu devras confirmer ton adresse e-mail avec le lien envoyé.{% else %}La confirmation par e-mail est désactivée pendant les essais : tu pourras te connecter juste après l’inscription.{% endif %} L’inscription est réservée aux loueurs. Le nom de l’activité et la zone d’exercice sont obligatoires. Aucun justificatif d’activité n’est demandé.</p><form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button button-primary" type="submit">Créer mon compte</button></form></div></section>
+{% endblock %}

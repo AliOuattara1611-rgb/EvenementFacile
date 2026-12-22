@@ -1,0 +1,17 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}{{ listing.title }} — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="section-wrap detail-layout">
+  <div class="detail-main">
+    <div class="detail-image">{% if listing.photo %}<img src="{{ listing.photo.url }}" alt="{{ listing.title }}">{% elif listing.image_url %}<img src="{{ listing.image_url }}" alt="{{ listing.title }}">{% else %}<span>Matériel événementiel</span>{% endif %}</div>
+    <span class="eyebrow">{{ listing.category.name }}{% if listing.custom_material_type %} · {{ listing.custom_material_type }}{% endif %}</span><h1>{{ listing.title }}</h1><p class="detail-location">{{ listing.location }}</p><p class="detail-description">{{ listing.description|linebreaksbr }}</p>
+    <div class="detail-facts"><span>Quantité indiquée : <b>{{ listing.stock }}</b> (à confirmer)</span><span>Loueur : <b>{{ listing.lender.profile.business_name|default:listing.lender.username }}</b></span><span>Livraison : <b>{% if listing.delivery_available %}à discuter{% else %}non indiquée{% endif %}</b></span><span>Installation : <b>{% if listing.setup_available %}à discuter{% else %}non indiquée{% endif %}</b></span></div>
+    <section class="availability-info"><h2>Disponibilités</h2>{% if unavailable_periods %}<p>Le loueur a bloqué ces dates :</p><ul>{% for period in unavailable_periods %}<li>Du {{ period.start_date|date:'d/m/Y' }} au {{ period.end_date|date:'d/m/Y' }}</li>{% endfor %}</ul>{% else %}<p>Aucune période n’a été bloquée pour le moment.</p>{% endif %}<small>Les autres dates restent à confirmer par le loueur.</small></section>
+    <section class="reviews-section" aria-labelledby="reviews-title"><div class="reviews-heading"><h2 id="reviews-title">Avis sur ce loueur</h2>{% if rating_summary.count %}<strong class="seller-rating"><span aria-hidden="true">★</span> {{ rating_summary.average|floatformat:1 }}/5 · {{ rating_summary.count }} avis</strong>{% endif %}</div>{% if lender_reviews %}<div class="reviews-list">{% for review in lender_reviews %}<article class="review-card"><div><strong>{{ review.booking.client.first_name|default:"Client" }}</strong><span class="review-stars" aria-label="{{ review.rating }} étoiles sur 5">{{ review.stars }}</span></div>{% if review.comment %}<p>{{ review.comment|linebreaksbr }}</p>{% endif %}<small>{{ review.created_at|date:'d/m/Y' }}</small></article>{% endfor %}</div>{% else %}<p class="muted">Ce loueur n’a pas encore reçu d’avis.</p>{% endif %}</section>
+  </div>
+  <aside class="booking-box"><span class="eyebrow">Tarif indicatif</span><div class="detail-price">{{ listing.price }} FCFA <small>/ {{ listing.get_price_unit_display }}</small></div><p>La disponibilité, le prix total, le transport et le montage sont confirmés directement avec le loueur.</p>
+    <a class="button button-whatsapp button-full" href="{{ contact_url }}" target="_blank" rel="noopener noreferrer">Contacter le loueur sur WhatsApp</a>
+    <small>La disponibilité, le prix final et les modalités se confirment directement avec le loueur.</small>
+  </aside>
+</section>
+{% endblock %}

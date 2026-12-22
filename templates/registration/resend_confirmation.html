@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Renvoyer la confirmation — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Confirmation e-mail</span><h1>Renvoyer le lien</h1><p class="muted">Saisis l’adresse utilisée lors de l’inscription. Si elle correspond à un compte non confirmé, un nouveau lien sera envoyé.</p><form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button button-primary" type="submit">Envoyer le lien</button></form></div></section>
+{% endblock %}

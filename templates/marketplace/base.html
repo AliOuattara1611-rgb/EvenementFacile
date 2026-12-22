@@ -1,0 +1,58 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trouvez et demandez du matériel événementiel auprès de loueurs en Côte d'Ivoire.">
+  <title>{% block title %}Événement Facile CI{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'marketplace/images/logo-evenement-facile-ci.svg' %}">
+  <link rel="stylesheet" href="{% static 'marketplace/css/style.css' %}">
+  <script src="{% static 'marketplace/js/site-menu.js' %}" defer></script>
+  <script src="{% static 'marketplace/js/listing-compare.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-start">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="brand" href="{% url 'home' %}"><img class="brand-icon" src="{% static 'marketplace/images/logo-evenement-facile-ci.svg' %}" alt="" aria-hidden="true"><span>Événement Facile <b>CI</b><small>Location de matériel en Côte d'Ivoire</small></span></a>
+    </div>
+    <div class="header-actions">
+      {% if not user.is_authenticated %}
+        <a class="button button-light" href="{% url 'login' %}">Connexion loueur</a>
+        <a class="button button-primary" href="{% url 'register' %}">Créer un espace loueur</a>
+      {% endif %}
+    </div>
+  </header>
+  <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Fermer le menu" tabindex="-1"></button>
+  <aside class="site-menu" id="site-menu" aria-label="Menu principal" aria-hidden="true" tabindex="-1">
+    <div class="side-menu-heading"><span>Menu</span><button class="menu-close" id="menu-close" type="button" aria-label="Fermer le menu">×</button></div>
+    <nav class="side-menu-links">
+      <a href="{% url 'home' %}">Accueil</a>
+      <a href="{% url 'catalog' %}">Catalogue</a>
+      {% if user.is_authenticated and not user.is_superuser and user.profile and user.profile.role == 'lender' %}
+        <span class="menu-section-label">Mon compte</span>
+        <a href="{% url 'profile' %}">Mon profil</a>
+        <a href="{% url 'settings' %}">Sécurité et mot de passe</a>
+        <span class="menu-section-label">Mes espaces</span>
+        <a href="{% url 'lender_dashboard' %}">Espace loueur</a>
+      {% elif user.is_authenticated and user.is_staff %}
+        <span class="menu-section-label">Administration</span>
+        <a href="/admin/">Administration Django</a>
+      {% elif not user.is_authenticated %}
+        <span class="menu-section-label">Loueur</span>
+        <a href="{% url 'login' %}">Se connecter</a>
+        <a href="{% url 'register' %}">Créer un espace loueur</a>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <form class="side-menu-logout" method="post" action="{% url 'logout' %}" onsubmit="return window.confirm('Voulez-vous vraiment vous déconnecter ?');">
+          {% csrf_token %}<button class="button button-outline" type="submit">Déconnexion</button>
+        </form>
+      {% endif %}
+    </nav>
+  </aside>
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <div class="compare-bar" data-compare-bar data-compare-url="{% url 'compare_listings' %}" hidden><span><b data-compare-count>0</b> offre(s) sélectionnée(s) <small>Maximum 3</small></span><a class="button button-primary" data-compare-link href="{% url 'compare_listings' %}">Comparer</a><button class="compare-clear" type="button" data-compare-clear>Effacer</button><span class="compare-feedback" data-compare-feedback aria-live="polite"></span></div>
+  <footer class="site-footer"><div><b>Événement Facile CI</b><p>Prototype de mise en relation entre organisateurs et loueurs de matériel événementiel.</p></div><span>Démo Django · Les paiements et la livraison sont convenus directement avec le loueur.</span></footer>
+</body>
+</html>

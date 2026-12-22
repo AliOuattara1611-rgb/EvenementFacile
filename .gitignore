@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+db.sqlite3
+.venv/
+venv/
+staticfiles/
+data.json
+.env
+media/
+.idea/
+*.log

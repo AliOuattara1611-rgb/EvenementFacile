@@ -1,0 +1,19 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Catalogue — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">Le catalogue</span><h1>Matériel événementiel à louer</h1><p>La date et la quantité sont des critères de recherche. Le loueur confirme les disponibilités avant toute réservation.</p></section>
+<section class="section-wrap catalog-wrap">
+  <form class="filter-panel" method="get">
+    <label>Matériel<input name="q" value="{{ keyword }}" placeholder="Nom ou description"></label>
+    <label>Ville / commune<input name="location" value="{{ location }}" placeholder="Ex. Cocody"></label>
+    <label>Date<input type="date" name="date" value="{{ event_date }}" min="{{ today|date:'Y-m-d' }}"></label>
+    <label>Quantité<input type="number" name="quantity" min="1" value="{{ quantity }}"></label>
+    <label>Catégorie<select name="category"><option value="">Toutes les catégories</option>{% for key,label in categories %}<option value="{{ key }}" {% if category == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="button button-primary" type="submit">Appliquer les filtres</button>
+  </form>
+  {% if date_feedback %}<p class="filter-error" role="alert">{{ date_feedback }}</p>{% endif %}
+  <p class="result-count">{{ listings|length }} offre(s) trouvée(s)</p>
+    <div class="listing-grid">{% for listing in listings %}{% include 'marketplace/listing_card.html' with item=listing %}{% empty %}<div class="empty-state">Aucun matériel ne correspond à ces critères. Essayez une autre commune ou une quantité différente.{% if suggestions %}<br>Vouliez-vous dire : {% for s in suggestions %}<a href="{% url 'catalog' %}?q={{ s|urlencode }}">{{ s }}</a>{% if not forloop.last %}, {% endif %}{% endfor %} ?{% endif %}<br><a href="{% url 'catalog' %}">Voir tout le catalogue</a></div>{% endfor %}</div>
+
+</section>
+{% endblock %}

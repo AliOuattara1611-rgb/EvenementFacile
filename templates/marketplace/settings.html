@@ -1,0 +1,7 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Sécurité et mot de passe — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="section-wrap"><div class="page-heading compact"><span class="eyebrow">Espace loueur</span><h1>Sécurité et mot de passe</h1><p>Modifie le mot de passe de ton compte loueur.</p></div>
+  <div class="form-card"><h2>Changer le mot de passe</h2><p class="muted">Choisis un mot de passe que tu n’utilises pas ailleurs.</p><form method="post" class="stack-form">{% csrf_token %}<input type="hidden" name="action" value="password">{{ password_form.as_p }}<button class="button button-primary" type="submit">Enregistrer le nouveau mot de passe</button></form><p class="muted"><a href="{% url 'password_reset' %}">Mot de passe oublié ? Demander un lien de réinitialisation</a></p></div>
+</section>
+{% endblock %}

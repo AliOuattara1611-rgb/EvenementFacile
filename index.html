@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événement Facile CI — Location de matériel événementiel</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+            accent: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.85);
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white flex flex-col justify-between">
+
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" onclick="router.navigate('home')" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform duration-200">
+          <i class="fa-solid fa-champagne-glasses text-xl"></i>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-brand-700 to-indigo-600 dark:from-white dark:via-brand-400 dark:to-indigo-300 bg-clip-text text-transparent">
+            Événement Facile CI
+          </span>
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 tracking-wider uppercase">Abidjan & Côte d'Ivoire</span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/80 p-1.5 rounded-full border border-slate-200/60 dark:border-slate-800/60 shadow-sm">
+        <button onclick="router.navigate('home')" class="nav-link px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-route="home">Accueil</button>
+        <button onclick="router.navigate('catalog')" class="nav-link px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-route="catalog">Catalogue</button>
+        <button onclick="router.navigate('faq')" class="nav-link px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-route="faq">FAQ</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors border border-slate-200 dark:border-slate-800">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+        </button>
+
+        <!-- User Menu / Auth Buttons -->
+        <div id="authHeaderContainer" class="flex items-center gap-2">
+          <!-- Dynamically injected by JS -->
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-6 shadow-xl animate-fade-in">
+      <div class="flex flex-col gap-3">
+        <button onclick="router.navigate('home'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Accueil</button>
+        <button onclick="router.navigate('catalog'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Catalogue de matériel</button>
+        <button onclick="router.navigate('faq'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-800">FAQ & Aide</button>
+        <hr class="border-slate-200 dark:border-slate-800 my-2">
+        <div id="mobileAuthContainer" class="flex flex-col gap-2">
+          <!-- Mobile auth buttons -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="appContainer" class="flex-grow">
+    <!-- Dynamic views render here -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 pt-16 pb-12 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+
+        <!-- Col 1 : Brand -->
+        <div class="space-y-4 md:col-span-1">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold">
+              <i class="fa-solid fa-champagne-glasses"></i>
+            </div>
+            <span class="text-lg font-bold text-white">Événement Facile CI</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Un prototype de mise en relation entre organisateurs d'événements et loueurs de matériel en Côte d'Ivoire.
+          </p>
+          <div class="flex items-center gap-3 text-slate-400">
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 : Navigation rapide -->
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" onclick="router.navigate('home')" class="hover:text-white transition-colors">Accueil</a></li>
+            <li><a href="#" onclick="router.navigate('catalog')" class="hover:text-white transition-colors">Catalogue complet</a></li>
+            <li><a href="#" onclick="router.navigate('faq')" class="hover:text-white transition-colors">Foire aux questions (FAQ)</a></li>
+            <li><a href="#" onclick="router.navigate('admin')" class="hover:text-white transition-colors text-brand-400">Espace Administration</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 : Légal & Confiance -->
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Informations légales</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" onclick="router.navigate('cgu')" class="hover:text-white transition-colors">Conditions Générales d'Utilisation (CGU)</a></li>
+            <li><a href="#" onclick="router.navigate('privacy')" class="hover:text-white transition-colors">Politique de Confidentialité</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Mentions légales</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Sécurité & Confiance</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 : Contact -->
+        <div>
+          <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact Abidjan</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-brand-500 mt-1"></i>
+              <span>Coordonnées du responsable du projet à renseigner</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brand-500"></i>
+              <span>Numéro de contact à renseigner</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-brand-500"></i>
+              <span>Adresse e-mail à renseigner</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+        <p>&copy; 2026 Événement Facile CI. Tous droits réservés. Projet Frontend Local.</p>
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2 text-emerald-400"><i class="fa-solid fa-circle text-[8px]"></i> Prototype de démonstration — données locales au navigateur</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

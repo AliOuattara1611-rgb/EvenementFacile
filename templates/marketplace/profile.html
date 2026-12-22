@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Mon profil — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Mon compte</span><h1>Mon profil</h1><p class="muted">Mets à jour tes coordonnées et les informations de ton activité.</p>{% if not email_verification_required %}<div class="notice">La confirmation e-mail est désactivée pendant les essais.</div>{% elif profile.email_verified %}<div class="notice">Adresse e-mail confirmée.</div>{% else %}<div class="notice">Adresse e-mail non confirmée. Certaines fonctions restent bloquées.</div>{% endif %}<form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="button button-primary" type="submit">Enregistrer mon profil</button></form></div></section>
+{% endblock %}

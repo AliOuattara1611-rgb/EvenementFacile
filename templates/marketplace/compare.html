@@ -1,0 +1,19 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Comparer les offres — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="section-wrap compare-page">
+  <div class="page-heading compact"><span class="eyebrow">Aide au choix</span><h1>Comparer les offres</h1><p>Compare jusqu’à trois annonces avant d’envoyer une demande au loueur.</p></div>
+  {% if listings %}
+    <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Critère</th>{% for item in listings %}<th><div class="compare-product-image">{% if item.photo %}<img src="{{ item.photo.url }}" alt="{{ item.title }}">{% elif item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}">{% else %}Matériel événementiel{% endif %}</div><a href="{% url 'listing_detail' item.pk %}">{{ item.title }}</a></th>{% endfor %}</tr></thead><tbody>
+      <tr><th>Catégorie</th>{% for item in listings %}<td>{{ item.category.name }}{% if item.custom_material_type %} · {{ item.custom_material_type }}{% endif %}</td>{% endfor %}</tr>
+      <tr><th>Prix indicatif</th>{% for item in listings %}<td class="compare-price">{{ item.price }} FCFA <small>/ {{ item.get_price_unit_display }}</small></td>{% endfor %}</tr>
+      <tr><th>Localisation</th>{% for item in listings %}<td>{{ item.location }}</td>{% endfor %}</tr>
+      <tr><th>Quantité indiquée</th>{% for item in listings %}<td>{{ item.stock }}</td>{% endfor %}</tr>
+      <tr><th>Note du loueur</th>{% for item in listings %}<td>{% if item.lender_review_count %}<span class="seller-rating">★ {{ item.lender_avg_rating|floatformat:1 }}/5 · {{ item.lender_review_count }} avis</span>{% else %}Pas encore noté{% endif %}</td>{% endfor %}</tr>
+      <tr><th>Livraison</th>{% for item in listings %}<td>{% if item.delivery_available %}À discuter avec le loueur{% else %}Non indiquée{% endif %}</td>{% endfor %}</tr>
+      <tr><th>Installation</th>{% for item in listings %}<td>{% if item.setup_available %}À discuter avec le loueur{% else %}Non indiquée{% endif %}</td>{% endfor %}</tr>
+      <tr><th></th>{% for item in listings %}<td><a class="button button-primary button-full" href="{% url 'listing_detail' item.pk %}">Voir l’offre</a></td>{% endfor %}</tr>
+    </tbody></table></div>
+  {% else %}<div class="empty-state">Sélectionne au moins une annonce dans le catalogue. Tu peux en comparer jusqu’à trois.<br><a class="button button-primary" href="{% url 'catalog' %}">Retour au catalogue</a></div>{% endif %}
+</section>
+{% endblock %}

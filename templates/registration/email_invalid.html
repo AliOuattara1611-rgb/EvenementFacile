@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Lien de confirmation invalide — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Confirmation e-mail</span><h1>{% if expired %}Le lien a expiré{% else %}Lien invalide{% endif %}</h1><p>{% if expired %}Les liens de confirmation sont valables 48 heures.{% else %}Ce lien ne peut pas être utilisé. Demande un nouveau lien de confirmation.{% endif %}</p><a class="button button-primary" href="{% url 'resend_email_confirmation' %}">Renvoyer un lien</a></div></section>
+{% endblock %}

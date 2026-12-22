@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Événement Facile CI</title>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#287a59"/>
+  <path d="M11 29 32 14l21 15H11Z" fill="#fff"/>
+  <path d="M12 29h40v3c-2.6 3.2-5.4 3.2-8 0-2.7 3.2-5.3 3.2-8 0-2.7 3.2-5.3 3.2-8 0-2.7 3.2-5.3 3.2-8 0-2.7 3.2-5.3 3.2-8 0v-3Z" fill="#e9f5ed"/>
+  <path d="M17 34v15m30-15v15M17 49h30" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3.5"/>
+  <path d="M32 34v13" fill="none" stroke="#f6c65b" stroke-linecap="round" stroke-width="3"/>
+  <path d="m49 8 1.5 4.1 4.2 1.5-4.2 1.5L49 19.3l-1.5-4.2-4.2-1.5 4.2-1.5L49 8Z" fill="#f6c65b"/>
+</svg>

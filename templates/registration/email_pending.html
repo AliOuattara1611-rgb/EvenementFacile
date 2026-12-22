@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Confirme ton e-mail — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Dernière étape</span><h1>Vérifie ta boîte e-mail</h1><p>Un lien de confirmation a été envoyé à <strong>{{ email }}</strong>. Clique dessus pour activer ton compte. Le lien expire après 48 heures.</p><p class="muted">Tu ne vois pas le message ? Vérifie les courriers indésirables ou <a href="{% url 'resend_email_confirmation' %}">demande un nouveau lien</a>.</p></div></section>
+{% endblock %}

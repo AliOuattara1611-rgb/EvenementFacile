@@ -1,0 +1,42 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Espace loueur — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="section-wrap dashboard-wrap"><div class="section-heading"><div class="lender-heading"><h1 class="lender-greeting">Bonjour {{ user.first_name|default:"Loueur" }}</h1><span class="eyebrow">Espace loueur</span><p class="lender-dashboard-intro">Gère tes annonces et réponds aux demandes reçues.</p>{% if rating_summary.count %}<p class="seller-rating"><span aria-hidden="true">★</span> {{ rating_summary.average|floatformat:1 }}/5 · {{ rating_summary.count }} avis reçus</p>{% else %}<p class="seller-rating-empty">Aucune note reçue pour le moment.</p>{% endif %}</div>{% if user.profile.verification_status == 'approved' %}<a class="button button-primary add-listing-button" href="{% url 'listing_create' %}"><span aria-hidden="true">+</span> Ajouter du matériel</a>{% endif %}</div>
+  {% if user.profile.verification_status == 'pending' %}<div class="notice"><strong>Compte en attente de vérification.</strong> L’administrateur doit approuver ton profil avant que tu puisses créer des annonces.</div>{% elif user.profile.verification_status == 'rejected' %}<div class="notice"><strong>Compte non approuvé.</strong> Contacte l’administrateur si tu souhaites faire corriger ou réexaminer ton dossier.</div>{% endif %}
+  <h2 class="subheading">Mes annonces ({{ listings|length }})</h2>
+  <div class="listing-grid">
+    {% for listing in listings %}
+      <article class="listing-card">
+        {% if listing.photo %}<div class="listing-image"><img src="{{ listing.photo.url }}" alt="{{ listing.title }}"></div>{% elif listing.image_url %}<div class="listing-image"><img src="{{ listing.image_url }}" alt="{{ listing.title }}"></div>{% endif %}
+        <div class="listing-body">
+          <span class="status">{{ listing.get_review_status_display }}</span><div class="listing-location">{{ listing.location }}</div><h3>{{ listing.title }}</h3>
+          {% if listing.custom_material_type %}<p class="muted">Autre matériel : {{ listing.custom_material_type }}</p>{% endif %}
+          <p class="listing-price">{{ listing.price }} FCFA <small>/ {{ listing.get_price_unit_display }}</small></p><p>Quantité : {{ listing.stock }}</p>
+          <div class="inline-actions">{% if user.profile.verification_status == 'approved' %}<a class="button button-light" href="{% url 'listing_edit' listing.pk %}">Modifier</a>{% endif %}<form method="post" action="{% url 'listing_delete' listing.pk %}">{% csrf_token %}<button class="button button-outline" type="submit">Retirer</button></form></div>
+          {% if user.profile.verification_status == 'approved' %}
+            <details class="availability-manager">
+              <summary>Gérer les disponibilités</summary>
+              <p class="availability-help">Bloque les dates où ce matériel ne peut pas être loué.</p>
+              <form class="availability-form" method="post" action="{% url 'availability_block_create' listing.pk %}">
+                {% csrf_token %}
+                <div class="availability-form-fields">
+                  <label>Du<input type="date" name="start_date" min="{{ today|date:'Y-m-d' }}" required></label>
+                  <label>Au<input type="date" name="end_date" min="{{ today|date:'Y-m-d' }}" required></label>
+                </div>
+                <label>Motif facultatif<input type="text" name="note" maxlength="120" placeholder="Ex. matériel en entretien"></label>
+                <button class="button button-primary" type="submit">Bloquer ces dates</button>
+              </form>
+              <div class="availability-block-list">
+                {% for period in listing.unavailable_periods.all %}
+                  <div class="availability-block-item"><span>{{ period.start_date|date:'d/m/Y' }} au {{ period.end_date|date:'d/m/Y' }}{% if period.note %}<small>{{ period.note }}</small>{% endif %}</span><form method="post" action="{% url 'availability_block_delete' period.pk %}">{% csrf_token %}<button class="button button-outline" type="submit">Retirer</button></form></div>
+                {% empty %}<p class="muted">Aucune date bloquée.</p>{% endfor %}
+              </div>
+            </details>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}<div class="empty-state">Tu n’as pas encore créé d’annonce. Après la publication et l’approbation de ta première annonce, tu pourras gérer ses disponibilités ici.</div>{% endfor %}
+  </div>
+  <div class="notice">Les clients te contactent directement sur WhatsApp depuis tes annonces. Vérifie et confirme avec eux les dates, le prix final et les modalités de la location.</div>
+</section>
+{% endblock %}

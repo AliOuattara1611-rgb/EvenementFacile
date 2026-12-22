@@ -1,0 +1,5 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Connexion — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-card"><span class="eyebrow">Espace loueur</span><h1>Connexion loueur</h1><form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button button-primary" type="submit">Se connecter</button></form><p class="muted"><a href="{% url 'password_reset' %}">Mot de passe oublié ?</a></p>{% if email_verification_required %}<p class="muted">E-mail pas encore confirmé ? <a href="{% url 'resend_email_confirmation' %}">Renvoyer le lien de confirmation</a></p>{% endif %}<p class="muted">Tu es loueur et tu n’as pas encore de compte ? <a href="{% url 'register' %}">Créer un espace loueur</a></p></div></section>
+{% endblock %}

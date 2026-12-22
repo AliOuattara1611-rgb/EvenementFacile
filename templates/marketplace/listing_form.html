@@ -1,0 +1,52 @@
+{% extends 'marketplace/base.html' %}
+{% load static %}
+{% block title %}{{ heading }} — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="form-page listing-form-page">
+  <div class="form-card wide listing-editor">
+    <span class="eyebrow">Espace loueur</span>
+    <h1>{{ heading }}</h1>
+    <p class="form-intro">Présente ton matériel avec des informations claires pour aider les clients à faire leur choix.</p>
+    {% if form.instance.photo %}
+      <div class="current-photo"><img src="{{ form.instance.photo.url }}" alt="Photo actuelle de {{ form.instance.title }}"><span>Photo actuelle</span></div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" class="stack-form listing-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="field-error form-errors">{{ form.non_field_errors }}</div>{% endif %}
+
+      <fieldset class="listing-form-section">
+        <legend>1. Informations sur le matériel</legend>
+        <div class="listing-fields-grid">
+          <div class="form-field form-field-full">{{ form.title.label_tag }}{{ form.title }}{{ form.title.errors }}{% if form.title.help_text %}<small class="field-help">{{ form.title.help_text }}</small>{% endif %}</div>
+          <div class="form-field">{{ form.category.label_tag }}{{ form.category }}{{ form.category.errors }}</div>
+          <div class="form-field" data-custom-material-row>{{ form.custom_material_type.label_tag }}{{ form.custom_material_type }}{{ form.custom_material_type.errors }}{% if form.custom_material_type.help_text %}<small class="field-help">{{ form.custom_material_type.help_text }}</small>{% endif %}</div>
+          <div class="form-field form-field-full">{{ form.description.label_tag }}{{ form.description }}{{ form.description.errors }}{% if form.description.help_text %}<small class="field-help">{{ form.description.help_text }}</small>{% endif %}</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="listing-form-section">
+        <legend>2. Prix et disponibilité</legend>
+        <div class="listing-fields-grid">
+          <div class="form-field">{{ form.price.label_tag }}{{ form.price }}{{ form.price.errors }}{% if form.price.help_text %}<small class="field-help">{{ form.price.help_text }}</small>{% endif %}</div>
+          <div class="form-field">{{ form.price_unit.label_tag }}{{ form.price_unit }}{{ form.price_unit.errors }}</div>
+          <div class="form-field">{{ form.location.label_tag }}{{ form.location }}{{ form.location.errors }}{% if form.location.help_text %}<small class="field-help">{{ form.location.help_text }}</small>{% endif %}</div>
+          <div class="form-field">{{ form.stock.label_tag }}{{ form.stock }}{{ form.stock.errors }}{% if form.stock.help_text %}<small class="field-help">{{ form.stock.help_text }}</small>{% endif %}</div>
+        </div>
+      </fieldset>
+
+      <fieldset class="listing-form-section">
+        <legend>3. Photo et services proposés</legend>
+        <div class="form-field photo-field">{{ form.photo.label_tag }}{{ form.photo }}{{ form.photo.errors }}{% if form.photo.help_text %}<small class="field-help">{{ form.photo.help_text }}</small>{% endif %}<small class="field-help">Formats acceptés : JPG, PNG ou WebP, jusqu’à 5 Mo. Sur téléphone, tu peux prendre une photo ou choisir une image.</small></div>
+        <div class="service-options">
+          <div class="service-option">{{ form.delivery_available }}{{ form.delivery_available.label_tag }}{{ form.delivery_available.errors }}</div>
+          <div class="service-option">{{ form.setup_available }}{{ form.setup_available.label_tag }}{{ form.setup_available.errors }}</div>
+        </div>
+      </fieldset>
+
+      <div class="notice">Le prix et la quantité affichés sont indicatifs. Les détails seront confirmés avec le client lors de sa demande.</div>
+      <button class="button button-primary listing-submit" type="submit">Enregistrer l’annonce</button>
+    </form>
+  </div>
+</section>
+<script src="{% static 'marketplace/js/listing-form.js' %}" defer></script>
+{% endblock %}

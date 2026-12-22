@@ -1,0 +1,23 @@
+{% extends 'marketplace/base.html' %}
+{% block title %}Accueil — Événement Facile CI{% endblock %}
+{% block content %}
+<section class="hero hero-with-photo" aria-label="Accueil de la plateforme de location de matériel événementiel">
+  <div class="hero-copy"><span class="eyebrow">Pour vos cérémonies et événements</span><h1>Trouvez le matériel qu’il vous faut, près de chez vous.</h1><p>Comparez les offres et contactez directement le loueur sur WhatsApp. Confirmez avec lui la disponibilité, le prix final et la livraison.</p></div>
+  <form class="search-panel" action="{% url 'catalog' %}" method="get">
+    <label>Matériel<input name="q" placeholder="Ex. chaises, bâche, sonorisation"></label>
+    <label>Ville ou commune<input name="location" placeholder="Ex. Yopougon, Bouaké"></label>
+    <label>Date de l’événement<input type="date" name="date"></label>
+    <label>Quantité<input type="number" name="quantity" min="1" value="1"></label>
+    <button class="button button-primary" type="submit">Rechercher les offres</button>
+  </form>
+</section>
+<section class="section-wrap">
+  <div class="section-heading"><div><span class="eyebrow">Explorez par besoin</span><h2>Catégories de matériel</h2></div><a href="{% url 'catalog' %}">Tout le catalogue →</a></div>
+  <div class="category-grid">{% for category in categories %}<a class="category-card" href="{% url 'catalog' %}?category={{ category.key }}"><span class="category-photo"><img src="{{ category.image }}" alt="Exemple de {{ category.label|lower }} pour vos événements" loading="lazy"><span class="category-photo-number">{{ forloop.counter|stringformat:'02d' }}</span></span><span class="category-card-copy"><b>{{ category.label }}</b><small>Voir les offres</small></span></a>{% endfor %}</div>
+</section>
+<section class="section-wrap">
+  <div class="section-heading"><div><span class="eyebrow">Annonces récentes</span><h2>Matériel proposé par les loueurs</h2></div><a href="{% url 'catalog' %}">Voir toutes les offres →</a></div>
+  <div class="listing-grid">{% for listing in featured %}{% include 'marketplace/listing_card.html' with item=listing %}{% empty %}<div class="empty-state">Aucune annonce pour le moment. Les loueurs pourront publier leur matériel après avoir créé un compte.</div>{% endfor %}</div>
+</section>
+<section class="how-section"><div><span class="eyebrow">Simple et direct</span><h2>Comment ça marche ?</h2></div><div class="steps"><article><span>1</span><h3>Recherchez</h3><p>Choisissez le matériel, la commune, la date et la quantité souhaitée.</p></article><article><span>2</span><h3>Contactez le loueur</h3><p>Ouvrez une conversation WhatsApp directement depuis l’annonce, sans créer de compte client.</p></article><article><span>3</span><h3>Organisez la location</h3><p>Vous confirmez directement la disponibilité, le prix, le transport et le paiement avec le loueur.</p></article></div></section>
+{% endblock %}

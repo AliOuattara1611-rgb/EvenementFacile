@@ -150,3 +150,6 @@ body{background:#f8faf8}
 .filter-error{margin:8px 0;color:#a12b2b;font-size:13px;font-weight:650}
 
 .status-cancelled{background:#f1f3f5;color:#596579}.request-actions form{margin:0}
+
+.form-card p.muted a{color:#287a59;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.form-card p.muted a:hover{color:#1d6045}
